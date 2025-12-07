@@ -1,21 +1,27 @@
+import java.util.Arrays;
+
 public class Main {
     public static void main(String[] args) {
+        Point[] points = {new Point(1, 5), new Point(2, 8), new Point(5, 3), new Point(8, 9)};
 
-        Line line1 = new Line(1,3,5,8);
-        Line line2 = new Line(10,11,15,19);
-        Line line3 = new Line(line1.endPoint, line2.startPoint);
+        PolyLine polyline = new PolyLine(points);
+        System.out.println("Ломанная " + polyline.toString());
+        System.out.println("Длина Ломанной = " + polyline.getLength());
+        System.out.println("Массив Линий " + Arrays.toString(polyline.getLines()));
 
-        System.out.println("изначальная линия 3 - " + line3);
+        double lengthSum = 0;
+        for (Line line : polyline.getLines()) {
+            lengthSum += line.getLength();
+        }
+        lengthSum = Math.round(lengthSum * 1000) / 1000d;
+        System.out.println("Длина массива Линий = " + lengthSum);
 
-        line3.startPoint.x = 10;
-        line3.startPoint.y = 7;
-        line3.endPoint.x = 12;
-        line3.endPoint.y = 8;
+        System.out.println("Длина Ломанной равна длине массива Линий - " + (polyline.getLength() == lengthSum));
 
-        System.out.println("итоговая линия 3 - " + line3);
+        polyline.points[1].x = 12;
+        System.out.println("Ломанная после изменений " + polyline.toString());
+        System.out.println("Массив Линий после изменений " + Arrays.toString(polyline.getLines()));
 
-        double sum = line1.getLength() + line2.getLength() + line3.getLength();
-        System.out.println("Суммарная длина трех линий = " + Math.round(sum *1000)/1000d);
     }
 }
 
