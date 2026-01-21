@@ -1,14 +1,16 @@
-import java.util.Arrays;
-
 public class Main {
     public static void main(String[] args) {
         Point[] points = {new Point(1, 5), new Point(2, 8), new Point(5, 3), new Point(8, 9)};
 
         PolyLine polyline = new PolyLine(points);
         System.out.println("Ломанная " + polyline.toString());
-        System.out.println("Длина Ломанной = " + polyline.getLength());
-        System.out.println("Массив Линий " + Arrays.toString(polyline.getLines()));
+        System.out.println("Длина Ломанной = " + polyline.length());
 
+        ClosedPolyLine closedpolyline = new ClosedPolyLine(points);
+        System.out.println("Длина замкнутой ломанной = " + closedpolyline.lengthClosedLine());
+
+
+        /*
         double lengthSum = 0;
         for (Line line : polyline.getLines()) {
             lengthSum += line.getLength();
@@ -20,7 +22,7 @@ public class Main {
 
         polyline.points[1].x = 12;
         System.out.println("Ломанная после изменений " + polyline.toString());
-        System.out.println("Массив Линий после изменений " + Arrays.toString(polyline.getLines()));
+        System.out.println("Массив Линий после изменений " + Arrays.toString(polyline.getLines()));*/
 
     }
 }
