@@ -4,26 +4,25 @@ public class Main {
 
         PolyLine polyline = new PolyLine(points);
         System.out.println("Ломанная " + polyline.toString());
-        System.out.println("Длина Ломанной = " + polyline.length());
+        System.out.println("Длина Ломанной = " + polyline.getLength());
 
         ClosedPolyLine closedpolyline = new ClosedPolyLine(points);
-        System.out.println("Длина замкнутой ломанной = " + closedpolyline.lengthClosedLine());
+        System.out.println("Длина замкнутой ломанной = " + closedpolyline.getLength());
 
+        System.out.println("\n # 8.3 Measurable");
+        lengthLine(polyline,closedpolyline);
 
-        /*
-        double lengthSum = 0;
-        for (Line line : polyline.getLines()) {
-            lengthSum += line.getLength();
         }
-        lengthSum = Math.round(lengthSum * 1000) / 1000d;
-        System.out.println("Длина массива Линий = " + lengthSum);
 
-        System.out.println("Длина Ломанной равна длине массива Линий - " + (polyline.getLength() == lengthSum));
-
-        polyline.points[1].x = 12;
-        System.out.println("Ломанная после изменений " + polyline.toString());
-        System.out.println("Массив Линий после изменений " + Arrays.toString(polyline.getLines()));*/
+    static void lengthLine(Measurable ...length){
+        for (Measurable len: length){
+            System.out.println(len);
+            System.out.println("Длина = " + len.getLength());
+        }
 
     }
 }
 
+interface Measurable{
+    double getLength();
+}

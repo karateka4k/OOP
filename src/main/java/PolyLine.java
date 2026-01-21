@@ -1,6 +1,6 @@
 import java.util.Arrays;
 
-public class PolyLine {
+public class PolyLine implements Measurable {
     Point[] points;
 
     public PolyLine(Point... points) {
@@ -11,7 +11,7 @@ public class PolyLine {
         return "Линия " + Arrays.toString(points);
     }
 
-    public double length() {
+    public double getLength() {
         double sum = 0, len1, len2;
         for (int i = 0; i < points.length - 1; i++) {
             len1 = points[i].x - points[i+1].x;
@@ -27,11 +27,11 @@ class ClosedPolyLine extends PolyLine {
         super(points);
     }
 
-    public double lengthClosedLine() {
+    public double getLength() {
         double len3, len4;
         len3 = points[0].x - points[points.length-1].x;
         len4 = points[0].y - points[points.length-1].y;
-        return length() + Math.sqrt(len3 * len3 + len4 * len4);
+        return super.getLength() + Math.sqrt(len3 * len3 + len4 * len4);
     }
 
 }
