@@ -12,6 +12,12 @@ public class Main {
         Fraction res = f1.sum(f2).sum(f3).minus(5);
         System.out.println("res = " + res.toString());
 
+        System.out.println("\n#8.5 Дробь это число.");
+        System.out.println(f1.toString() + " это:");
+        System.out.println("int - " + f1.intValue());
+        System.out.println("long - " + f1.longValue());
+        System.out.println("float - " + f1.floatValue());
+        System.out.println("double - " + f1.doubleValue());
     }
 }
 
