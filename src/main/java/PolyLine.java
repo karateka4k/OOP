@@ -24,14 +24,11 @@ public class PolyLine {
 
 class ClosedPolyLine extends PolyLine {
     public ClosedPolyLine(Point... points) {
-        super(points);
+        this.points = points;
     }
 
-    public double lengthClosedLine() {
-        double len3, len4;
-        len3 = points[0].x - points[points.length-1].x;
-        len4 = points[0].y - points[points.length-1].y;
-        return length() + Math.sqrt(len3 * len3 + len4 * len4);
+    @Override
+    public double length() {
+        return super.length();
     }
-
 }
