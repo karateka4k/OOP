@@ -1,3 +1,5 @@
+package ru.courses.math;
+
 public class Fraction extends Number {
     private int numerator;
     private int denominator;

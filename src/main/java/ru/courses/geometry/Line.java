@@ -1,3 +1,5 @@
+package ru.courses.geometry;
+
 public class Line {
     Point startPoint;
     Point endPoint;

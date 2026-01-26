@@ -1,3 +1,5 @@
+package ru.courses.geometry;
+
 import java.util.Arrays;
 
 public class PolyLine {

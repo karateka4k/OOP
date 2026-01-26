@@ -1,3 +1,5 @@
+package ru.courses.other;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
