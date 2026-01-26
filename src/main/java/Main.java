@@ -1,17 +1,29 @@
 public class Main {
     public static void main(String[] args) {
-        Point point1 = new Point(1,3);
-        Point point2 = new Point(8,6);
-        Point point3 = new Point(5,8);
+        Point[] points = {new Point(1, 5), new Point(2, 8), new Point(5, 3), new Point(8, 9)};
+        PolyLine polyline = new PolyLine(points);
+        System.out.println("Ломанная " + polyline.toString());
+        System.out.println("Длина Ломанной = " + polyline.length());
 
-        System.out.println(point1);
-        System.out.println(point2);
-        System.out.println(point3);
+        Point[] closedPoints = {new Point(1, 5), new Point(2, 8), new Point(5, 3), new Point(8, 9), new Point(1, 5)};
+        ClosedPolyLine closedpolyline = new ClosedPolyLine(closedPoints);
+        System.out.println("Длина замкнутой ломанной = " + closedpolyline.length());
 
-        Point3D point4 = new Point3D(5,8,7);
-        System.out.println(point4);
-        Point3D point5 = new Point3D(1,2,3);
-        System.out.println(point5);
+
+        /*
+        double lengthSum = 0;
+        for (Line line : polyline.getLines()) {
+            lengthSum += line.getLength();
+        }
+        lengthSum = Math.round(lengthSum * 1000) / 1000d;
+        System.out.println("Длина массива Линий = " + lengthSum);
+
+        System.out.println("Длина Ломанной равна длине массива Линий - " + (polyline.getLength() == lengthSum));
+
+        polyline.points[1].x = 12;
+        System.out.println("Ломанная после изменений " + polyline.toString());
+        System.out.println("Массив Линий после изменений " + Arrays.toString(polyline.getLines()));*/
+
     }
 }
 
