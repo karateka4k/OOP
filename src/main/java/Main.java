@@ -1,17 +1,19 @@
+import java.util.Arrays;
+
 public class Main {
     public static void main(String[] args) {
-        Fraction f1 = new Fraction(1,3);
-        System.out.println("f1 = " + f1.toString());
+        Student student1 = new Student("Anna", 3, 5, 4);
+        Student student2 = new Student("Nikita");
+        System.out.println("Студент1-> " + student1);
+        System.out.println("Студент2-> " + student2);
 
-        Fraction f2 = new Fraction(2,5);
-        System.out.println("f2 = " + f2.toString());
+        student1.addGrade(3);
+        student2.addGrade(4);
 
-        Fraction f3 = new Fraction(7,8);
-        System.out.println("f3 = " + f3.toString());
-
-        Fraction res = f1.sum(f2).sum(f3).minus(5);
-        System.out.println("res = " + res.toString());
-
+        int[] grades1 = student1.getGrades();
+        int[] grades2 = student2.getGrades();
+        System.out.println("Оценки1-> " + Arrays.toString(grades1));
+        System.out.println("Оценки2-> " + Arrays.toString(grades2));
     }
 }
 
