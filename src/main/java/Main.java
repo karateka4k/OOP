@@ -24,6 +24,12 @@ public class Main {
         System.out.println("Ломанная после изменений " + polyline.toString());
         System.out.println("Массив Линий после изменений " + Arrays.toString(polyline.getLines()));*/
 
+        System.out.println("\n#8.5 Дробь это число.");
+        System.out.println(f1.toString() + " это:");
+        System.out.println("int - " + f1.intValue());
+        System.out.println("long - " + f1.longValue());
+        System.out.println("float - " + f1.floatValue());
+        System.out.println("double - " + f1.doubleValue());
     }
 }
 
