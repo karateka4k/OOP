@@ -1,15 +1,13 @@
 package ru.courses.main;
 
-import static java.lang.Math.pow;
-import static java.lang.Integer.parseInt;
-
+import java.awt.*;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("pow(4,2) = " + powXY("4","2"));
-    }
+        Point awtPoint = new Point(1,3);
+        System.out.println("" + awtPoint);
 
-    public static double powXY(String x,String y){
-        return pow(parseInt(x),parseInt(y));
+        ru.courses.geometry.Point point = new ru.courses.geometry.Point(1,3);
+        System.out.println("ru.courses.geometry.Point " + point);
     }
 }
