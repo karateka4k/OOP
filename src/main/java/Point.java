@@ -1,9 +1,28 @@
-public class Point {
+import java.util.Objects;
+
+public class Point implements Cloneable{
     int x, y;
 
     public Point(int x, int y){
         this.x = x;
         this.y = y;
+    }
+
+    @Override
+    public boolean equals(Object p){
+        if(this == p) return true;
+        if(p == null || !(p instanceof Point)) return false;
+        Point point = (Point) p;
+        return x == point.x && y == point.y;
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(x,y);
+    }
+
+    public Point clone() throws CloneNotSupportedException{
+        return (Point)super.clone();
     }
 
     public String toString(){
