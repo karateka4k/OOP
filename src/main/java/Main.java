@@ -5,8 +5,7 @@ public class Main {
         System.out.println("Ломанная " + polyline.toString());
         System.out.println("Длина Ломанной = " + polyline.length());
 
-        Point[] closedPoints = {new Point(1, 5), new Point(2, 8), new Point(5, 3), new Point(8, 9), new Point(1, 5)};
-        ClosedPolyLine closedpolyline = new ClosedPolyLine(closedPoints);
+        ClosedPolyLine closedpolyline = new ClosedPolyLine(points);
         System.out.println("Длина замкнутой ломанной = " + closedpolyline.length());
 
 
