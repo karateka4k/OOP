@@ -1,22 +1,32 @@
+import java.util.Objects;
+
 public class Line {
-    Point startPoint;
-    Point endPoint;
+    Point start,end;
 
-    public Line(Point startPoint, Point endPoint){
-        this.startPoint = startPoint;
-        this.endPoint = endPoint;
+    public Line(Point start, Point end) {
+        this.start = start;
+        this.end = end;
     }
 
-    public Line(int x1, int y1, int x2, int y2){
-        this.startPoint = new Point (x1,y1);
-        this.endPoint = new Point (x2,y2);
+
+
+    @Override
+    public boolean equals(Object l){
+        if(this == l) return true;
+        if(l == null || !(l instanceof Line)) return false;
+        Line line = (Line) l;
+        return Objects.equals(start.x, line.start.x) && Objects.equals(start.y, line.start.y)
+                && Objects.deepEquals(end.x, line.end.x) && Objects.deepEquals(end.y, line.end.y);
     }
 
-    public String toString(){
-        return "Линия от {" + startPoint.x + ";" + startPoint.y + "} до {" + endPoint.x + ";" + endPoint.y + "}";
+    @Override
+    public int hashCode(){
+        return Objects.hash(start,end);
     }
 
-    public double getLength(){
-        return Math.sqrt(Math.pow((endPoint.x - startPoint.x),2) + Math.pow((endPoint.y - startPoint.y),2));
+    @Override
+    public Line clone(){
+        Line l = new Line(start,end);
+        return l;
     }
 }
