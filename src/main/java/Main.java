@@ -1,5 +1,5 @@
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws CloneNotSupportedException {
         Line line1 = new Line(new Point(3,5), new Point(4,8));
         Line line2 = new Line(new Point(1,5), new Point(4,8));
         Line line3 = new Line(new Point(3,5), new Point(4,8));
